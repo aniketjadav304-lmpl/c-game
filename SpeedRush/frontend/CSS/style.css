@@ -1,0 +1,298 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #101820, #263746);
+    color: white;
+    min-height: 100vh;
+}
+
+.container {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.game-card {
+    background: #192630;
+    width: 480px;
+    max-width: 100%;
+    padding: 40px 30px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+    border: 1px solid #394b58;
+}
+
+h1 {
+    font-size: 42px;
+    font-weight: 900;
+    letter-spacing: 3px;
+}
+
+h1 span {
+    color: #ff3b30;
+}
+
+.subtitle {
+    color: #aab7c4;
+    font-size: 12px;
+    letter-spacing: 3px;
+    margin-top: 10px;
+}
+
+.car-icon {
+    font-size: 90px;
+    margin: 30px 0;
+}
+
+h2 {
+    font-size: 26px;
+    margin-bottom: 12px;
+}
+
+.description {
+    color: #b8c3cc;
+    line-height: 1.6;
+    margin-bottom: 25px;
+}
+
+input {
+    width: 100%;
+    padding: 15px;
+    border: 1px solid #50616e;
+    border-radius: 8px;
+    background: #101820;
+    color: white;
+    font-size: 16px;
+    margin-bottom: 18px;
+    outline: none;
+}
+
+input:focus {
+    border-color: #ff3b30;
+}
+
+input,
+#difficulty {
+    font-family: inherit;
+}
+
+button {
+    width: 100%;
+    padding: 15px;
+    background: #ff3b30;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #d92720;
+    transform: scale(1.03);
+}
+
+#message {
+    color: #4ade80;
+    margin-top: 18px;
+    min-height: 20px;
+}
+
+.status-message {
+    color: #aab7c4;
+    font-size: 12px;
+    line-height: 1.4;
+    margin-top: 8px;
+    min-height: 16px;
+}
+
+.leaderboard {
+    margin-top: 26px;
+    padding: 18px;
+    border: 1px solid #394b58;
+    border-radius: 12px;
+    background: #101820;
+    text-align: left;
+}
+
+.leaderboard h2 {
+    margin-bottom: 10px;
+    color: #fff;
+    font-size: 18px;
+    text-align: center;
+}
+
+.best-score {
+    margin-bottom: 10px;
+    color: #fbbf24;
+    font-size: 13px;
+    font-weight: bold;
+    text-align: center;
+}
+
+#leaderboardList {
+    display: grid;
+    gap: 6px;
+    padding-left: 28px;
+    color: #cbd5e1;
+    font-size: 13px;
+}
+
+#leaderboardList li {
+    padding-left: 4px;
+}
+
+#leaderboardList .empty-leaderboard {
+    color: #71808c;
+    list-style: none;
+    margin-left: -28px;
+    text-align: center;
+}
+
+.footer {
+    color: #71808c;
+    font-size: 11px;
+    margin-top: 30px;
+    letter-spacing: 2px;
+}
+
+/* Racing Screen */
+
+.hidden {
+    display: none !important;
+}
+
+.game-screen {
+    min-height: 100vh;
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: #101820;
+}
+
+.game-header {
+    width: 480px;
+    max-width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    color: white;
+    font-size: 13px;
+    margin-bottom: 12px;
+}
+
+.game-header h2 {
+    font-size: 20px;
+    margin: 0;
+}
+
+.game-header h2 span {
+    color: #ff3b30;
+}
+
+#gameCanvas {
+    width: 480px;
+    max-width: 100%;
+    height: auto;
+    background: #333;
+    border: 3px solid #697782;
+    border-radius: 8px;
+}
+
+.sound-button {
+    width: auto;
+    padding: 8px 10px;
+    background: #344452;
+    font-size: 11px;
+    white-space: nowrap;
+}
+
+.sound-button:hover {
+    background: #50616e;
+}
+
+.controls-info {
+    color: #cbd5e1;
+    margin: 15px 0;
+    text-align: center;
+    font-size: 14px;
+}
+
+.back-button {
+    width: 200px;
+    background: #344452;
+    font-size: 14px;
+}
+
+.back-button:hover {
+    background: #50616e;
+}
+
+/* Game Over Screen */
+
+.game-over {
+    width: 480px;
+    max-width: 100%;
+    padding: 25px;
+    margin-top: 15px;
+    text-align: center;
+    background: #192630;
+    border: 2px solid #ff3b30;
+    border-radius: 12px;
+}
+
+.game-over h2 {
+    color: #ff3b30;
+    font-size: 30px;
+    margin-bottom: 12px;
+}
+
+.game-over p {
+    color: white;
+    font-size: 18px;
+    margin-bottom: 20px;
+}
+
+#restartButton {
+    background: #ff3b30;
+}
+
+#difficulty {
+    width: 100%;
+    padding: 15px;
+    margin-bottom: 18px;
+    border: 1px solid #50616e;
+    border-radius: 8px;
+    background: #101820;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.high-score-notice {
+    color: #fbbf24 !important;
+    font-weight: bold;
+}
+
+@media (max-width: 520px) {
+    .game-header {
+        flex-wrap: wrap;
+    }
+
+    .game-header h2 {
+        width: 100%;
+    }
+}

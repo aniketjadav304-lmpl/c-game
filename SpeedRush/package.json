@@ -1,0 +1,36 @@
+{
+  "name": "speed-rush",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Speed Rush arcade racing game",
+  "main": "desktop/main.cjs",
+  "scripts": {
+    "build:wasm": "node c-engine/build-wasm.cjs",
+    "desktop": "npm run build:wasm && electron .",
+    "build:windows": "npm run build:wasm && electron-builder --win nsis"
+  },
+  "devDependencies": {
+    "electron": "^35.0.0",
+    "electron-builder": "^26.0.12"
+  },
+  "build": {
+    "appId": "com.speedrush.game",
+    "productName": "Speed Rush",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "desktop/**/*",
+      "frontend/**/*",
+      "c-engine/race_engine.c",
+      "package.json"
+    ],
+    "win": {
+      "target": "nsis"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    }
+  }
+}

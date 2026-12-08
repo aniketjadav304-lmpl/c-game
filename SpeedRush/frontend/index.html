@@ -1,0 +1,87 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Speed Rush - Car Racing</title>
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'">
+    <link rel="stylesheet" href="CSS/style.css">
+</head>
+<body>
+
+    <div id="welcomeScreen" class="container">
+
+        <div class="game-card">
+            <h1>SPEED <span>RUSH</span></h1>
+
+            <p class="subtitle">THE ULTIMATE RACING CHALLENGE</p>
+
+            <div class="car-icon">🏎️</div>
+
+            <h2>Ready to Race?</h2>
+
+            <p class="description">
+                Drive fast, avoid traffic and become the racing champion!
+            </p>
+
+            <input
+                type="text"
+                id="playerName"
+                placeholder="Enter your player name"
+                maxlength="15"
+            >
+            <select id="difficulty" aria-label="Race difficulty">
+                <option value="easy">Easy</option>
+                <option value="medium" selected>Medium</option>
+                <option value="hard">Hard</option>
+            </select>
+            <button id="startButton">START GAME</button>
+
+            <p id="message" role="status" aria-live="polite"></p>
+            <p id="engineStatus" class="status-message" role="status" aria-live="polite"></p>
+            <p id="audioStatus" class="status-message" role="status" aria-live="polite"></p>
+            <p id="storageStatus" class="status-message" role="status" aria-live="polite"></p>
+
+            <section class="leaderboard" aria-labelledby="leaderboardTitle">
+                <h2 id="leaderboardTitle">LEADERBOARD</h2>
+                <p class="best-score">YOUR BEST: <span id="bestScore">0</span></p>
+                <ol id="leaderboardList" aria-live="polite"></ol>
+            </section>
+
+            <p class="footer">SPEED RUSH © 2026</p>
+        </div>
+
+    </div>
+   <!-- Racing Screen -->
+    <div id="gameScreen" class="game-screen hidden">
+        <div class="game-header">
+            <h2>SPEED <span>RUSH</span></h2>
+            <div>PLAYER: <span id="displayName">Racer</span></div>
+            <div>SCORE: <span id="score">0</span></div>
+            <button id="soundButton" class="sound-button" type="button" aria-pressed="true">SOUND ON</button>
+        </div>
+
+        <canvas id="gameCanvas" width="480" height="640"></canvas>
+
+        <div id="gameOverScreen" class="game-over hidden">
+            <h2>GAME OVER!</h2>
+            <p>Your final score: <span id="finalScore">0</span></p>
+            <p id="newHighScore" class="high-score-notice hidden">NEW PERSONAL BEST!</p>
+            <button id="restartButton">RESTART GAME</button>
+        </div>
+        <p class="controls-info">
+            Use ← LEFT and RIGHT → arrow keys to move
+        </p>
+
+        <button id="backButton" class="back-button">BACK TO MENU</button>
+    </div>
+
+    <script src="JS/audio.js"></script>
+    <script src="JS/engine.js"></script>
+    <script src="JS/leaderboard.js"></script>
+    <script src="JS/renderer.js"></script>
+    <script src="JS/game.js"></script>
+    <script src="JS/main.js"></script>
+</body>
+</html>
