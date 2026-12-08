@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Speed Rush — Pro Arcade Racing</title>
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'">
+    <link rel="stylesheet" href="CSS/style.css">
+</head>
+<body>
+
+    <div id="welcomeScreen" class="hub-container">
+        <div class="hub-shell">
+            <header class="hub-topbar">
+                <div class="brand-lockup">
+                    <h1>SPEED <span>RUSH</span></h1>
+                    <span class="edition-tag">APEX PRO EDITION</span>
+                </div>
+                <div class="driver-badges">
+                    <div class="badge-pill">
+                        <span class="badge-label">RANK</span>
+                        <strong id="driverRank">ROOKIE</strong>
+                    </div>
+                    <div class="badge-pill badge-credits">
+                        <span class="badge-label">CREDITS</span>
+                        <strong id="playerCredits">0 CR</strong>
+                    </div>
+                    <div class="badge-pill badge-best">
+                        <span class="badge-label">BEST</span>
+                        <strong id="bestScore">0</strong>
+                    </div>
+                </div>
+            </header>
+
+            <main class="hub-grid">
+                <section class="panel setup-panel">
+                    <h2 class="panel-title">RACE CONTROL</h2>
+
+                    <label class="field-label" for="playerName">DRIVER CALLSIGN</label>
+                    <input
+                        type="text"
+                        id="playerName"
+                        placeholder="Enter driver callsign"
+                        maxlength="15"
+                    >
+
+                    <label class="field-label" for="difficulty">RACE CLASS</label>
+                    <select id="difficulty" aria-label="Race difficulty">
+                        <option value="easy">Cruiser — Smooth Traffic (0.9x CR)</option>
+                        <option value="medium" selected>Pro — High Speed &amp; Lane Changers (1.0x CR)</option>
+                        <option value="hard">Extreme — Hyper Traffic &amp; Chaos (1.4x CR)</option>
+                    </select>
+
+                    <span class="field-label">CIRCUIT / BIOME</span>
+                    <div id="biomeSelector" class="biome-grid" role="radiogroup" aria-label="Select track biome"></div>
+
+                    <button id="startButton" class="primary-cta" type="button">
+                        LAUNCH RACE
+                    </button>
+
+                    <p id="message" class="form-message" role="status" aria-live="polite"></p>
+                    <div class="system-status">
+                        <p id="engineStatus" class="status-message" role="status" aria-live="polite"></p>
+                        <p id="audioStatus" class="status-message" role="status" aria-live="polite"></p>
+                        <p id="storageStatus" class="status-message" role="status" aria-live="polite"></p>
+                    </div>
+                </section>
+
+                <section class="panel garage-panel">
+                    <div class="garage-header">
+                        <h2 class="panel-title">PRO GARAGE</h2>
+                        <span id="carStatusTag" class="car-tag">EQUIPPED</span>
+                    </div>
+
+                    <div class="showroom-stage">
+                        <button id="prevCarBtn" class="nav-arrow" type="button" aria-label="Previous car">&lsaquo;</button>
+                        <div class="showroom-car">
+                            <canvas id="garagePreviewCanvas" width="160" height="128"></canvas>
+                            <div class="car-identity">
+                                <h3 id="carName">APEX GT-R</h3>
+                                <p id="carTagline">Precision Balanced Twin-Turbo</p>
+                            </div>
+                        </div>
+                        <button id="nextCarBtn" class="nav-arrow" type="button" aria-label="Next car">&rsaquo;</button>
+                    </div>
+
+                    <div class="car-dots" id="carDots"></div>
+
+                    <div class="stat-bars">
+                        <div class="stat-row">
+                            <span>TOP SPEED</span>
+                            <div class="stat-track"><div id="statSpeed" class="stat-fill"></div></div>
+                        </div>
+                        <div class="stat-row">
+                            <span>HANDLING</span>
+                            <div class="stat-track"><div id="statHandling" class="stat-fill"></div></div>
+                        </div>
+                        <div class="stat-row">
+                            <span>NITRO BOOST</span>
+                            <div class="stat-track"><div id="statNitro" class="stat-fill"></div></div>
+                        </div>
+                        <div class="stat-row">
+                            <span>ARMOR</span>
+                            <div class="stat-track"><div id="statArmor" class="stat-fill"></div></div>
+                        </div>
+                    </div>
+
+                    <button id="selectCarBtn" class="secondary-cta" type="button">EQUIPPED</button>
+                </section>
+
+                <section class="panel leaderboard-panel" aria-labelledby="leaderboardTitle">
+                    <div class="leaderboard-head">
+                        <h2 id="leaderboardTitle" class="panel-title">HALL OF FAME — TOP 10</h2>
+                        <span id="careerStats" class="career-stats">0.0 km · 0 Near Misses</span>
+                    </div>
+                    <ol id="leaderboardList" class="lb-list" aria-live="polite"></ol>
+                </section>
+            </main>
+
+            <footer class="hub-footer">
+                <span>CONTROLS: WASD / ARROWS TO STEER &amp; THROTTLE · SPACE / SHIFT FOR NITRO · P TO PAUSE</span>
+                <span>SPEED RUSH © 2026</span>
+            </footer>
+        </div>
+    </div>
+
+    <div id="gameScreen" class="game-screen hidden">
+        <div class="game-topbar">
+            <div class="topbar-left">
+                <span class="mini-brand">SPEED <span>RUSH</span></span>
+                <span class="driver-chip"><strong id="displayName">Racer</strong> · <span id="displayCar">APEX GT-R</span></span>
+            </div>
+            <div class="topbar-actions">
+                <button id="pauseButton" class="hud-btn" type="button">PAUSE</button>
+                <button id="musicButton" class="hud-btn" type="button" aria-pressed="true">BGM ON</button>
+                <button id="soundButton" class="hud-btn" type="button" aria-pressed="true">SFX ON</button>
+                <button id="backButton" class="hud-btn hud-btn-danger" type="button">GARAGE</button>
+            </div>
+        </div>
+
+        <div class="canvas-stage">
+            <canvas id="gameCanvas" width="520" height="740"></canvas>
+
+            <div id="countdownOverlay" class="stage-overlay hidden">
+                <div id="countdownText" class="countdown-number">3</div>
+            </div>
+
+            <div id="pauseOverlay" class="stage-overlay hidden">
+                <div class="overlay-card">
+                    <h2>RACE PAUSED</h2>
+                    <p class="overlay-sub">Take a breath, driver. Traffic is waiting.</p>
+                    <button id="resumeButton" class="primary-cta" type="button">RESUME RACE</button>
+                    <button id="pauseRestartButton" class="secondary-cta" type="button">RESTART STAGE</button>
+                    <button id="pauseMenuButton" class="ghost-cta" type="button">EXIT TO GARAGE</button>
+                </div>
+            </div>
+
+            <div id="gameOverScreen" class="stage-overlay hidden">
+                <div class="overlay-card gameover-card">
+                    <span class="crash-badge">WRECKED // TELEMETRY REPORT</span>
+                    <h2>RUN COMPLETE</h2>
+                    <div class="final-score-wrap">
+                        <span class="final-label">FINAL SCORE</span>
+                        <strong id="finalScore">0</strong>
+                    </div>
+                    <p id="newHighScore" class="high-score-notice hidden">NEW PERSONAL BEST!</p>
+
+                    <div class="telemetry-grid">
+                        <div class="tele-box">
+                            <span>DISTANCE</span>
+                            <strong id="statFinalDist">0.00 km</strong>
+                        </div>
+                        <div class="tele-box">
+                            <span>TOP SPEED</span>
+                            <strong id="statFinalSpeed">0 km/h</strong>
+                        </div>
+                        <div class="tele-box">
+                            <span>NEAR MISSES</span>
+                            <strong id="statFinalNear">0</strong>
+                        </div>
+                        <div class="tele-box">
+                            <span>CREDITS EARNED</span>
+                            <strong id="statFinalCredits">+0 CR</strong>
+                        </div>
+                    </div>
+
+                    <button id="restartButton" class="primary-cta" type="button">RACE AGAIN</button>
+                    <button id="gameOverMenuButton" class="ghost-cta" type="button">RETURN TO GARAGE</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="touch-controls" aria-label="On-screen driving controls">
+            <button id="touchLeft" class="touch-btn" type="button" aria-label="Steer Left">&larr;</button>
+            <button id="touchBrake" class="touch-btn touch-brake" type="button" aria-label="Brake">BRAKE</button>
+            <button id="touchNitro" class="touch-btn touch-nitro" type="button" aria-label="Nitro Boost">NITRO</button>
+            <button id="touchRight" class="touch-btn" type="button" aria-label="Steer Right">&rarr;</button>
+        </div>
+
+        <p class="controls-info">
+            <strong>WASD / Arrows</strong> Steer &amp; Throttle · <strong>Space / Shift</strong> Nitro · <strong>P / Esc</strong> Pause
+        </p>
+    </div>
+
+    <script src="JS/config.js"></script>
+    <script src="JS/audio.js"></script>
+    <script src="JS/engine.js"></script>
+    <script src="JS/leaderboard.js"></script>
+    <script src="JS/particles.js"></script>
+    <script src="JS/renderer.js"></script>
+    <script src="JS/game.js"></script>
+    <script src="JS/main.js"></script>
+</body>
+</html>

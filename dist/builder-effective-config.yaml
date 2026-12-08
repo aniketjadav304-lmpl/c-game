@@ -1,0 +1,17 @@
+directories:
+  output: dist
+  buildResources: build
+appId: com.speedrush.game
+productName: Speed Rush
+files:
+  - filter:
+      - desktop/**/*
+      - frontend/**/*
+      - c-engine/race_engine.c
+      - package.json
+win:
+  target: nsis
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+electronVersion: 35.7.5
